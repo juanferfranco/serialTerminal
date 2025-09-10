@@ -436,7 +436,11 @@
           }).join('');
           break;
         case 'hex':
-          displayText = Array.from(data).map(byte => byte.toString(16).padStart(2, '0')).join(' ');
+          //displayText = Array.from(data).map(byte => byte.toString(16).padStart(2, '0')).join(' ');
+          const hexText = Array.from(data).map(byte => byte.toString(16).padStart(2, '0')).join(' ');
+          // Si ya hay contenido en el textarea y estamos en modo hex, añadir un espacio antes
+          displayText = (receivedDataTextarea.value && mode === 'hex') ? ' ' + hexText : hexText;
+          
           break;
       }
       receivedDataTextarea.value += displayText;
